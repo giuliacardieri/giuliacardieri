@@ -1,0 +1,92 @@
+.flower {
+  display: block;
+  height: var(--flower-size, 250px);
+  position: relative;
+  width: var(--flower-size, 250px);
+
+  --inner-circle-color: #591630;
+  --petals-color: #9c2855;
+  --inner-petals-color: #fadce4;
+  --petals-number: 5;
+  --translate-value: 0.75;
+  --inner-circle-size: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flower:hover,
+  .flower:focus {
+    animation: rotateFlower 4s linear 1;
+  }
+}
+
+.circle {
+  background-color: var(--inner-circle-color, #222);
+  border-radius: 100%;
+  bottom: 0;
+  height: var(--inner-circle-size, 5px);
+  left: 0;
+  margin: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--inner-circle-size, 5px);
+  z-index: 1;
+}
+
+.petal {
+  --height: calc((var(--flower-size, 250px) * 2) / var(--petals-number, 9));
+  --width: 50%;
+  --rotation: calc(var(--i) * 360deg / var(--petals-number, 9));
+  background-color: var(--petals-color, paleVioletRed);
+  border-radius: 50%;
+  height: var(--height);
+  left: 50%;
+  margin: calc(-0.5 * var(--height)) calc(-0.5 * var(--width));
+  position: absolute;
+  top: 50%;
+  width: var(--width);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: rotate(var(--rotation))
+      translate(calc(var(--translate-value, 1.25) * var(--height)));
+  }
+}
+
+.innerPetal {
+  --height: calc(
+    (var(--flower-size, 250px) / 1.75) / var(--inner-petals-number, 6)
+  );
+  --width: 20%;
+  --rotation: calc(var(--j) * 360deg / var(--inner-petals-number, 6));
+  background-color: var(--inner-petals-color, lightPink);
+  border-radius: 50%;
+  height: var(--height);
+  left: 50%;
+  margin: calc(-0.5 * var(--height)) calc(-0.5 * var(--width));
+  position: absolute;
+  top: 50%;
+  width: var(--width);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: rotate(var(--rotation))
+      translate(calc(var(--inner-translate-value, 1.25) * var(--height)));
+  }
+}
+
+@keyframes rotateFlower {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(180deg);
+  }
+  50% {
+    transform: rotate(360deg);
+  }
+  75% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}

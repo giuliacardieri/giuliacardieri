@@ -1,0 +1,50 @@
+:root {
+  --card-top-border: 16px;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+
+  @media (width > 1199px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.cardInner {
+  background-color: var(--white);
+  border-color: var(--color-darkest);
+  border-top-style: solid;
+  border-top-width: var(--card-top-border);
+  box-sizing: border-box;
+  color: var(--color-darker);
+  height: 100%;
+  padding: var(--space-sm);
+  position: relative;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: border-color 0.5s ease-out;
+  }
+}
+
+.card:hover .cardInner,
+.card:focus .cardInner,
+.card:active .cardInner {
+  border-color: var(--color-main-2);
+}
+
+.cardDrawing {
+  padding: var(--space-sm);
+}
+
+.cardDrawing[data-is-centered] {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}

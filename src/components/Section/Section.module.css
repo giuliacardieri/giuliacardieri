@@ -1,0 +1,73 @@
+.section {
+  background-color: var(--white);
+  box-sizing: border-box;
+  padding: 2.5vh 0;
+  width: 100vw;
+
+  &[data-is-pink] {
+    background-color: var(--color-darker);
+
+    .sectionH2 {
+      color: var(--white);
+    }
+  }
+}
+
+.sectionContent {
+  box-sizing: border-box;
+  padding: var(--space-md);
+  text-align: justify;
+  @media (width < var(--md)) {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  &Flex {
+    align-items: center;
+    display: flex;
+    @media (width < var(--md)) {
+      flex-direction: column;
+    }
+  }
+
+  /* move to header ?? */
+  &Hero {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* move to header ?? */
+.sectionSvg {
+  margin-bottom: -1vw;
+  width: 80%;
+
+  &Wrapper {
+    animation: colorfy 10s ease-in-out infinite;
+    align-items: flex-end;
+    border-radius: 100%;
+    display: flex;
+    height: 25vw;
+    justify-content: center;
+    min-height: 300px;
+    min-width: 300px;
+    overflow: hidden;
+    position: relative;
+    width: 25vw;
+  }
+}
+
+/* @media (width > var(--md)) {
+  .sectionTall {
+    padding: 10vh 0;
+  }
+} */
+
+.sectionH2 {
+  color: var(--color-main-2);
+  font-size: 1.5rem;
+  margin: 0.75rem 0;
+}

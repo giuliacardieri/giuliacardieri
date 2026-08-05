@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css?family=Solway&display=swap");
+
+:root {
+  --color-main-1: #9c2855;
+  --color-main-2: #e14282;
+  --color-light: #fadce4;
+  --color-darker: #7f2044;
+  --color-darkest: #591630;
+  --white: #eee;
+  --color-trans: rgba(225, 66, 130, 0.5);
+  --color-trans-hover: rgb(225, 66, 130);
+
+  --border-radius: 10px;
+
+  --xs: 500px;
+  --sm: 768px;
+  --md: 1200px;
+
+  --space-sm: 25px;
+  --space-md: 50px;
+  --space-lg: 100px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  background-color: var(--color-light);
+  color: var(--color-darker);
+  font-family: "Solway", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
